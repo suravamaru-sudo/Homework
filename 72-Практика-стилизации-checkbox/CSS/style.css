@@ -1,0 +1,173 @@
+html {
+	font-family: sans-serif;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+/*звездочка(*) не приминятся к псевдоэлементам. Нужно прописать *::before*/
+
+body {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+}
+
+/*align-items: center; Чтобы сработал, нужно прописать min-height: 100vh;*/
+
+.form {
+	border: 1px solid #333;
+	border-radius: 6px;
+	max-width: 400px;
+	width: 100%;
+	padding: 30px;
+}
+
+/*display: flex; у body мешает использовать максимальную ширину max-width: 400px; нужно прописать width: 100%;*/
+
+.form-group {
+	border: none;
+	padding: 0;
+}
+
+.form-group-title {
+	font-weight: 700;
+	padding: 0;
+	margin-bottom: 15px;
+}
+
+.label {
+	/* display: block; */
+	display: inline-block;
+	margin-bottom: 10px;
+}
+
+/*display: inline-block; убирает всю ширину у текстов и checkbox */
+
+.textarea {
+	max-height: 150px;
+	min-height: 30px;
+	resize: vertical;
+}
+
+/*resize: vertical; делает только изменение высоты многострочного элемента textarea */
+
+.input,
+.textarea {
+	border: 1px solid #333;
+	border-radius: 6px;
+	/* min-width: 220px; */
+	width: 100%;
+	padding: 5px 12px;
+	margin-bottom: 20px;
+	outline: none;
+}
+
+.input:disabled,
+.textarea:disabled {
+	opacity: 0.5;
+}
+
+/*(при нажатии появляется обводка)outline: none; убирает обводку у .input. Это не лучшее решенее, покажут в будущем.*/
+/*Нажимая Tab можно посмотреть обводки у элементов - это focus*/
+
+.checkbox-label {
+	padding-left: 22px;
+}
+
+/*padding-left: 22px; сдвигает в право margin-left: -22px; сдвигает в лево(потому что отрицательный)*/
+
+.checkbox {
+	/* display: none; */
+	position: absolute;
+	/* cursor: pointer; */
+	appearance: none;
+	outline: none;
+	/* opacity: 0; */
+	/* accent-color: rgb(163, 84, 238); */
+}
+
+/*outline: none; убирает обводку*/
+/*display: none; Убирает квадратик для галочки*/
+/*display: none; Во многих статьях пишуть использование display: none; это плохая практика, лучше скрывать через opacity: 0;*/
+/*accent-color: rgb(163, 84, 238); Делает галочку феолетовым цветом*/
+/*cursor: pointer; меняет курсор мыши на указатель и, добавить в класс .button cursor: pointer;*/
+
+.checkbox::after {
+	content: "";
+	position: absolute;
+	width: 16px;
+	height: 16px;
+	margin-left: -22px;
+	border: 1px solid #333;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+/*Кастомный это отдельно созданный нами это .checkbox::after псевдоэлементы или псевдоклассы*/
+/*position: absolute; Выносит из потока*/
+
+.checkbox:checked::after {
+	background:
+		url(../images/check-icon.svg) no-repeat center,
+		rgb(163, 84, 238);
+}
+
+/*.checkbox:checked :checked - это состояние*/
+/*no-repeat - не повторяет картинки center - центрирует*/
+
+/* .checkbox:disabled::after {
+	opacity: 0.5;
+	cursor: pointer;
+} Просто закомментировал, это относится к 
+ .button:disabled,
+.checkbox:disabled::after*/
+
+.checkbox-text {
+	font-size: 14px;
+}
+
+.button {
+	border: none;
+	border-radius: 6px;
+	padding: 6px 18px;
+	background-color: rgb(163, 84, 238);
+	color: white;
+	cursor: pointer;
+	transition: opacity 0.2s;
+}
+
+.button:hover {
+	opacity: 0.85;
+}
+
+.button:not(:disabled):active {
+	background-color: rgb(45, 0, 87);
+}
+
+/*.button:not(:disabled):active Добавлять кнопку active, если она активна. При нажатии active не появляется */
+
+.button:disabled,
+.checkbox:disabled::after {
+	opacity: 0.5;
+	/* cursor: default; */
+	cursor: not-allowed;
+}
+
+/* cursor: default; Выключает курсор*/
+/*cursor: not-allowed; Появляется при наведении значок(запрещено)(Использовать что-то не доступно для нас)*/
+
+.input:focus-visible,
+.textarea:focus-visible,
+.checkbox:focus-visible::after,
+.button:focus-visible {
+	outline: 2px solid rgb(163, 84, 238);
+	outline-offset: 1px;
+}
+
+/*.input:focus-visible современный псевдокласс*/
+/*outline-offset: 1px; отступ между focus*/
+
+/*Disabled нужен, чтобы выключать кнопку "отправит", чтобы сделать техническую работу в реальном времени */
